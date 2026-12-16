@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>هدية إلى S6o 🤍</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;min-height:100vh;display:flex;align-items:center;
+justify-content:center;text-align:center;
+font-family:Tahoma,Arial,sans-serif;
+background:linear-gradient(145deg,#fff0f4,#fce0e9,#fff8fa);
+color:#704653;padding:22px;overflow-x:hidden
+}
+.card{
+background:#ffffffd9;border:1px solid #fff;
+border-radius:28px;padding:32px 23px;
+max-width:500px;width:100%;
+box-shadow:0 12px 40px #b76b8020
+}
+h1{font-size:27px;color:#b56c83}
+p{line-height:2;font-size:17px}
+button{
+border:0;border-radius:30px;padding:15px 28px;
+background:#c77e96;color:white;font-size:17px;
+font-weight:bold;cursor:pointer
+}
+#message{display:none;white-space:pre-line}
+.heart{position:fixed;bottom:-30px;animation:up 7s linear infinite;opacity:.6}
+@keyframes up{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>إلى S6o 🤍</h1>
+<p id="intro">في شيء بسيط حبيت أهديه لك...</p>
+<button id="open" onclick="openGift()">افتحي هديتك 🎁</button>
+<div id="message"></div>
+</div>
+<script>
+const words = `كل عام وانتي بخير يا أجمل من زاد هالدنيا حلا أدري إني تأخرت وما كنت أدري إن يوم ميلادك كان أمس ولو كنت أدري ما خليت هاليوم يعدي بدون ما أقول لك كل عام وانتي بخير أتمنى لك سنة جديدة مليانة فرح وراحة بال وتحقيق لكل أمنياتك وعسى أيامك كلها سعادة وضحكة ما تفارقك وسامحيني على التأخير وبالنسبة لهديتك يمكن ما تكون هدية مادية تقدرين تمسكينها بيدك لكن سويت لك شيء بسيط على شكل رابط وحاولت أخليه مميز عشان يكون ذكرى حلوة لك مني وأتمنى يعجبك وتنبسطين فيه لأنك تستاهلين كل شيء حلو وأبيك تعرفين إن تأخري بالتهنئة ما يعني أبد إنك مو غالية كل عام وانتي بخير وعسى عمرك كله أفراح وسعادة 🤍`;
+function openGift(){
+document.getElementById("intro").style.display="none";
+document.getElementById("open").style.display="none";
+const m=document.getElementById("message");
+m.style.display="block";
+const link=document.createElement("a");
+link.href="https://youtu.be/ZINEZuvEaow?si=ChlI_zq5w9vthj3O";
+link.target="_blank";
+link.textContent="🎵 اضغطي هنا لتشغيل أغنية اليوم عيد";
+link.style="display:block;color:#b56c83;margin:15px 0";
+m.appendChild(link);
+const text=document.createElement("p");
+m.appendChild(text);
+let i=0;
+const timer=setInterval(()=>{
+text.textContent=words.slice(0,i+=3);
+if(i>=words.length)clearInterval(timer);
+},55);
+}
+setInterval(()=>{
+const h=document.createElement("span");
+h.className="heart";
+h.textContent="🤍";
+h.style.left=Math.random()*100+"vw";
+h.style.fontSize=(15+Math.random()*20)+"px";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),7000);
+},650);
+</script>
+</body>
+</html>
